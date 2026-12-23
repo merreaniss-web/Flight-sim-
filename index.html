@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07111e" />
+  <title>Airliner Flight Simulator</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="scene" aria-label="Vue 3D du simulateur de vol"></canvas>
+
+    <section id="main-menu" class="overlay">
+      <div class="menu-card">
+        <div class="eyebrow">SIMULATEUR DE VOL 3D</div>
+        <h1>AIRLINER<br><span>FLIGHT SIMULATOR</span></h1>
+        <p class="intro">Prends les commandes. Prépare ton avion. Décolle.</p>
+
+        <div class="menu-grid">
+          <label class="field-label" for="aircraft-select">AVION</label>
+          <select id="aircraft-select">
+            <option value="a320">Airbus A320</option>
+            <option value="b737">Boeing 737-800</option>
+            <option value="a350">Airbus A350-900</option>
+          </select>
+          <label class="field-label" for="mode-select">MODE DE VOL</label>
+          <select id="mode-select">
+            <option value="free">Vol libre — départ piste</option>
+            <option value="landing">Défi — approche et atterrissage</option>
+          </select>
+        </div>
+
+        <button id="start-flight" class="primary-button">ENTRER DANS LE COCKPIT <span>→</span></button>
+        <div class="menu-foot"><span>VERSION 0.1 — PROTOTYPE JOUABLE</span><span>SOLO</span></div>
+      </div>
+    </section>
+
+    <div id="hud" class="hidden">
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark">✈</span> AIRLINER SIM <small>FLIGHT DECK</small></div>
+        <div class="flight-meta"><span id="aircraft-name">A320</span><i></i><span id="flight-phase">PARKING</span></div>
+        <button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button>
+      </div>
+
+      <div class="hud-left">
+        <div class="instrument"><span class="instrument-label">AIRSPEED</span><strong id="speed-value">000</strong><small>KT</small><div class="instrument-line"><span id="speed-bar"></span></div></div>
+        <div class="instrument"><span class="instrument-label">ALTITUDE</span><strong id="altitude-value">00000</strong><small>FT</small><div class="instrument-sub">VS <b id="vs-value">+000</b> FT/MIN</div></div>
+      </div>
+
+      <div class="hud-right">
+        <div class="mini-instrument"><span>HDG</span><b id="heading-value">000°</b></div>
+        <div class="mini-instrument"><span>THR</span><b id="throttle-value">0%</b></div>
+        <div class="mini-instrument"><span>FLAPS</span><b id="flaps-value">0</b></div>
+        <div class="mini-instrument"><span>GEAR</span><b id="gear-value">DOWN</b></div>
+      </div>
+
+      <div class="objective" id="objective">OBJECTIF : ACCÉLÉRER ET DÉCOLLER</div>
+      <div class="bottom-controls">
+        <div class="control-hint"><b>W / S</b><span>ASSIETTE</span><b>A / D</b><span>INCLINAISON</span><b>Q / E</b><span>LACET</span></div>
+        <div class="action-buttons">
+          <button id="flaps-button">FLAPS <b>0</b></button>
+          <button id="gear-button">TRAIN <b>↓</b></button>
+          <button id="camera-button">CAMÉRA <b>C</b></button>
+          <button id="brake-button">FREIN <b>B</b></button>
+        </div>
+      </div>
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-pad">
+          <button data-control="pitchUp">▲</button>
+          <div><button data-control="rollLeft">◀</button><button data-control="pitchDown">▼</button><button data-control="rollRight">▶</button></div>
+        </div>
+        <div class="touch-throttle">
+          <button data-control="throttleUp">THR +</button>
+          <button data-control="throttleDown">THR −</button>
+          <button data-control="yawLeft">RUD ◀</button>
+          <button data-control="yawRight">RUD ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="pause-menu" class="overlay hidden">
+      <div class="menu-card pause-card">
+        <div class="eyebrow">FLIGHT DECK</div>
+        <h2>VOL EN PAUSE</h2>
+        <p class="intro">Ton vol est suspendu.</p>
+        <button id="resume-flight" class="primary-button">REPRENDRE LE VOL</button>
+        <button id="restart-flight" class="secondary-button">RECOMMENCER</button>
+        <button id="exit-flight" class="text-button">RETOUR AU MENU</button>
+      </div>
+    </section>
+
+    <section id="result-menu" class="overlay hidden">
+      <div class="menu-card pause-card">
+        <div class="eyebrow">RAPPORT DE VOL</div>
+        <h2 id="result-title">ATTERRISSAGE RÉUSSI</h2>
+        <p id="result-copy" class="intro">Vol terminé.</p>
+        <button id="fly-again" class="primary-button">NOUVEAU VOL</button>
+        <button id="result-menu-button" class="text-button">MENU PRINCIPAL</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="loading" class="loading"><div class="loader"></div><span>PRÉPARATION DU COCKPIT…</span></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
